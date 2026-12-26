@@ -1,43 +1,43 @@
 # NASHome — Kho Ảnh Gia Đình
 
-Giải pháp lưu trữ ảnh/video cho gia đình, chạy trên ổ cứng rời (HDD) cắm vào máy tính Windows sẵn có — **không cần mua thêm phần cứng NAS hay Raspberry Pi**.
+Giải pháp lưu trữ ảnh/video cho gia đình, chạy trên ổ cứng rời (HDD) cắm vào máy Windows hoặc Mac sẵn có — **không cần mua thêm phần cứng NAS hay Raspberry Pi**.
 
 ## Cách hoạt động
 
-- Cắm HDD vào máy Windows, chạy 1 file `.bat` để khởi động server.
+- Cắm HDD vào máy, chạy 1 file để khởi động server: `Bat_Dau.bat` (Windows) hoặc `Bat_Dau.command` (Mac).
 - Mọi thiết bị trong cùng mạng Wi-Fi ở nhà (điện thoại, máy tính, iPad) mở trình duyệt, vào 1 địa chỉ IP nội bộ để tải lên / xem / xoá ảnh.
-- Máy Windows chỉ cần bật khi dùng, không phải chạy 24/7 như server thật.
+- Máy tính chỉ cần bật khi dùng, không phải chạy 24/7 như server thật.
 - Không cần tài khoản riêng cho từng người — dùng chung 1 mật khẩu.
 - Không truy cập được từ bên ngoài Internet (chỉ trong mạng nhà — an toàn hơn, đơn giản hơn).
 
 ## Công nghệ dùng
 
-[FileBrowser Quantum](https://filebrowserquantum.com) — phần mềm mã nguồn mở, miễn phí, 1 file `.exe` duy nhất.
+[FileBrowser Quantum](https://filebrowserquantum.com) — phần mềm mã nguồn mở, miễn phí, chỉ gồm 1 file chạy duy nhất.
 
 > Lưu ý: bản gốc "FileBrowser" (filebrowser/filebrowser) đã ngừng phát triển (archived) từ 09/2026 nên dự án này dùng bản kế thừa đang được phát triển tích cực là **FileBrowser Quantum**.
 
 ## Cài đặt nhanh
 
-1. Tải `filebrowser.exe` (Windows) từ [trang release chính thức](https://github.com/gtsteffaniak/filebrowser/releases) — bản `v1.5.2-stable`.
-2. Đặt file này cùng thư mục với `config.yaml` và `Bat_Dau.bat` trong repo này.
-3. Copy cả thư mục vào ổ chứa ảnh (ví dụ `D:\_App`), sửa `config.yaml`:
-   - `adminPassword`: đặt mật khẩu riêng của bạn.
-   - `path`: đường dẫn ổ/thư mục thật chứa ảnh.
-4. Chạy `Bat_Dau.bat`. Khi thấy dòng "Running at" là đã xong.
-5. Trên máy Windows: `http://localhost:8080`. Trên thiết bị khác cùng Wi-Fi: `http://<IP-máy-Windows>:8080`.
+1. Tải bản đóng gói cho máy của bạn. FileBrowser Quantum đã có sẵn trong file zip.
 
-Chi tiết đầy đủ (kể cả cách đặt IP tĩnh, mở Windows Firewall đúng cách): xem `HUONG_DAN.txt`.
+   | Máy | File | Hướng dẫn chi tiết |
+   |---|---|---|
+   | Windows | [KhoAnhGiaDinh_v2.zip](KhoAnhGiaDinh_v2.zip) | [HUONG_DAN.txt](windows/HUONG_DAN.txt) |
+   | Mac chip Apple (M1 trở lên) | [KhoAnhGiaDinh_macOS_AppleSilicon.zip](KhoAnhGiaDinh_macOS_AppleSilicon.zip) | [HUONG_DAN_macOS.txt](macos/HUONG_DAN_macOS.txt) |
+
+2. Giải nén và chép nguyên thư mục `_App` vào ổ chứa ảnh, ví dụ `D:\_App`. Không đổi tên thư mục này.
+3. Mở `config.template.yaml`, đổi `CHANGE_ME` ở dòng `adminPassword` thành mật khẩu riêng. **Đừng bỏ qua bước này**, vì mật khẩu mặc định ai cũng đọc được trong repo.
+4. Chạy `Bat_Dau.bat` (Windows) hoặc `Bat_Dau.command` (Mac). Khi thấy dòng "Running at" là đã xong.
+5. Trên máy đang chạy server: mở `http://localhost:8080`. Trên thiết bị khác cùng Wi-Fi: mở `http://<IP-của-máy>:8080`.
+
+Ứng dụng tự nhận diện ổ đĩa mỗi lần chạy và tạo lại `config.yaml`. Vì vậy, hãy sửa `config.template.yaml`, không sửa `config.yaml`.
 
 ## Cấu trúc repo
 
-| File | Mục đích |
+| Đường dẫn | Mục đích |
 |---|---|
-| `config.yaml` | Cấu hình server (cổng, đường dẫn ổ đĩa, mật khẩu, thư mục ẩn) |
-| `Bat_Dau.bat` | Script khởi động server trên Windows |
-| `HUONG_DAN.txt` | Hướng dẫn chi tiết bằng tiếng Việt (cài đặt, IP tĩnh, firewall, xử lý sự cố) |
-| `.gitignore` | Loại trừ file thực thi và dữ liệu (không commit `filebrowser.exe`, database) |
-
-`filebrowser.exe` **không** có trong repo — tự tải theo hướng dẫn ở trên.
+| `KhoAnhGiaDinh_v2.zip`, `KhoAnhGiaDinh_macOS_AppleSilicon.zip` | Bản đóng gói đầy đủ, tải về là chạy được |
+| `windows/`, `macos/` | Mã nguồn script, cấu hình mẫu và hướng dẫn có trong hai file zip |
 
 ## Ghi chú bảo mật
 

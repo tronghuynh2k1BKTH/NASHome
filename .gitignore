@@ -1,0 +1,6 @@
+config.yaml
+*.db
+filebrowser.exe
+filebrowser-arm64
+filebrowser-amd64
+.DS_Store

@@ -1,0 +1,158 @@
+KHO ANH GIA DINH — HUONG DAN SU DUNG TREN macOS
+====================================================================
+
+Phan mem dung: FileBrowser Quantum (mien phi, ma nguon mo).
+File nay danh cho may Mac. Neu chay tren Windows, xem file
+HUONG_DAN_Windows.txt thay vao do.
+
+LUU Y: ban nay chi dong goi ban danh cho chip Apple Silicon
+(M1/M2/M3/M4...) - la loai chip tren hau het Mac doi 2021 tro ve
+sau. Neu may ban la Mac Intel doi cu hon, bao lai de duoc gui
+ban rieng cho Intel.
+
+Goi cai dat nay dung CHUNG 1 bo file cho ca Windows va macOS (cung
+1 thu muc "_App", cung 1 file config.template.yaml) - cam HDD vao
+may nao, chi can chay dung file khoi dong cho may do:
+  - Windows: Bat_Dau.bat
+  - macOS  : Bat_Dau.command  (file nay)
+
+
+QUAN TRONG — DOI MAT KHAU: SUA FILE "config.template.yaml"
+----------------------------------------------------------------
+File "config.yaml" la file TU DONG TAO LAI moi lan chay
+Bat_Dau.command (de tu dien dung duong dan o dia). Vi vay:
+
+  => Muon doi MAT KHAU, DOI CONG, hay bat ky cai dat nao khac:
+     mo file "config.template.yaml" bang TextEdit ma sua — KHONG
+     sua "config.yaml" (sua se bi mat sau lan chay ke tiep).
+
+Trong "config.template.yaml", tim dong:
+   adminPassword: "CHANGE_ME"
+Doi "CHANGE_ME" thanh mat khau rieng cua nha ban (it nhat 4 ky tu).
+Luu lai truoc khi chay Bat_Dau.command lan dau.
+
+
+QUAN TRONG — VE VIEC DE THU MUC "_App" LAN VOI ANH THAT
+----------------------------------------------------------
+config.template.yaml da cai san 1 quy tac AN thu muc "_App" khoi
+danh sach anh hien thi. TUYET DOI KHONG DOI TEN thu muc "_App".
+Tat ca thu muc album nen tao ngang hang voi "_App".
+
+
+BUOC 1 — Dat vao o dia
+-------------------------
+1. Cam HDD vao may Mac. Ổ se tu dong hien trong Finder, thuong
+   nam tai duong dan /Volumes/Ten-O-Dia (vi du /Volumes/HDD500).
+2. Copy nguyen thu muc "_App" vao goc o dia do (vi du
+   /Volumes/HDD500/_App) — hoac vao 1 thu muc con neu chi muon
+   chia se thu muc con do.
+3. Mo "config.template.yaml", doi mat khau nhu huong dan o tren.
+
+
+BUOC 2 — Lan dau chay: go chan Gatekeeper (macOS)
+-------------------------------------------------------
+macOS se chan file tai ve tu ngoai App Store (kha nang cao se bao
+"khong the mo vi khong xac dinh duoc nha phat trien" hoac tuong
+tu). Chi can lam 1 LAN DAU cho ca "_App":
+
+Cach de nhat (khuyen nghi) — dung Terminal 1 lan:
+  1. Mo Terminal (Spotlight: bam Cmd+Space, go "Terminal", Enter).
+  2. Keo tha thu muc "_App" tu Finder vao cua so Terminal ngay sau
+     khi go chu "cd " (co dau cach) — Terminal se tu dien duong
+     dan day du. Bam Enter.
+  3. Go tiep lenh: xattr -dr com.apple.quarantine .
+     roi bam Enter. Lenh nay go bo "co chan" tren toan bo thu muc
+     "_App" cung 1 luc.
+  4. Dong Terminal. Tu gio double-click Bat_Dau.command chay binh
+     thuong, khong con bi chan nua.
+
+Cach khac (khong dung Terminal): chuot phai (hoac giu Control roi
+click) vao Bat_Dau.command > chon "Open" > bam "Open" lan nua o
+hop thoai canh bao. Neu van bi chan, vao System Settings > Privacy
+& Security, cuon xuong duoi cung se thay nut "Open Anyway" ngay
+sau lan dau bi chan.
+
+Luu y: file filebrowser-arm64 ben trong duoc Bat_Dau.command TU
+DONG ky chu ky (codesign) moi lan chay, nen ban KHONG can tu lam
+buoc nay cho rieng no nua — chi can go chan cho chinh Bat_Dau.command
+nhu tren.
+
+
+BUOC 3 — Dat IP tinh cho may Mac (khuyen nghi)
+-------------------------------------------------------
+Ban muon IP tinh de dia chi truy cap khong doi moi lan khoi dong
+lai. Khuyen nghi dung DHCP reservation qua router (an toan hon dat
+IP tinh thu cong):
+
+1. Tim dia chi MAC cua may Mac: System Settings > Wi-Fi > bam vao
+   "Details..." canh mang dang ket noi > tab TCP/IP hoac Hardware
+   se hien "Wi-Fi Address" (dang XX:XX:XX:XX:XX:XX). Hoac mo
+   Terminal, go: ifconfig en0 | grep ether
+2. Tim Default Gateway (dia chi router): trong cung man hinh
+   Details > tab TCP/IP, dong "Router". Mo trinh duyet, vao dia
+   chi do (vi du http://192.168.1.1), dang nhap trang quan tri
+   router.
+3. Tim muc "DHCP Reservation" / "Address Reservation" / "Static
+   Lease" (tuy hang router). Them: dia chi MAC vua ghi + 1 IP muon
+   co dinh (vi du 192.168.1.50).
+4. Luu lai, khoi dong lai router hoac may Mac.
+
+
+BUOC 4 — macOS Firewall (neu co bat)
+-----------------------------------------
+Neu Firewall cua macOS dang bat (System Settings > Network >
+Firewall), lan dau chay Bat_Dau.command co the hien hop thoai hoi
+"Do you want the application filebrowser-... to accept incoming
+network connections?" — bam "Allow". Neu bo lo hop thoai nay, vao
+System Settings > Network > Firewall > Options, tim ung dung
+filebrowser trong danh sach va bat "Allow incoming connections".
+
+
+BUOC 5 — Chay app
+--------------------
+Double-click Bat_Dau.command. Mot cua so Terminal se mo va chay
+ngam. Khi thay dong chu "Running at" la da chay thanh cong.
+
+
+BUOC 6 — Truy cap
+--------------------
+- Tren chinh may Mac: http://localhost:8080
+- Tren dien thoai / may khac CUNG WIFI: http://IP-tinh:8080 (vi du
+  http://192.168.1.50:8080)
+- Dang nhap: admin / (mat khau da dat trong config.template.yaml)
+
+
+BUOC 7 — Dung han server
+----------------------------
+Dong cua so Terminal lai (hoac bam Ctrl+C) la tat han. Server se TU
+KHOI DONG LAI neu bi dung bat thuong (vi du mat ket noi HDD) — muon
+tat han phai dong cua so Terminal chu dong.
+
+
+CHINH GIAO DIEN XEM ANH/VIDEO CHO DEP HON (LAM 1 LAN)
+-----------------------------------------------------------
+Giong het huong dan ben Windows (giao dien web nhu nhau du chay tu
+may nao): dang nhap, bam bieu tuong chuyen "xem dang luoi anh"
+(grid), bam tieu de cot "Last modified" de sap moi nhat len dau,
+keo thanh truot "Size" o goc duoi de chinh co thumbnail. Bam vao
+anh/video de xem toan man hinh, dung phim mui ten trai/phai de
+chuyen anh ke tiep.
+
+
+AN TOAN KHI MAT KET NOI HDD
+----------------------------------------------------------
+Giong huong dan ben Windows: server khong bi treo khi mat ket noi
+tam thoi, tu phuc hoi khi cam lai. Luu y: neu co ai do tai anh len
+DUNG LUC HDD mat ket noi, anh co the bi luu nham cho khac — han che
+tai anh len luc nghi ngo day dang long/rung lac, va kiem tra lai
+thu muc vua tai sau khi nghi ngo mat ket noi.
+
+
+CAC THAO TAC TRONG GIAO DIEN WEB
+-----------------------------------
+- Tao thu muc / album moi: bam "+ File actions" > "New folder"
+- Tai anh len: bam "+ File actions" > "Upload", chon anh/video tu
+  may/dien thoai.
+- Xem anh/video lon: bam vao anh.
+- Xoa / doi ten: chon anh (bam 1 lan), cac tuy chon se hien o duoi
+  man hinh hoac bam chuot phai vao anh.

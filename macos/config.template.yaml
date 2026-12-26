@@ -1,0 +1,28 @@
+# ============================================================
+#  Cau hinh Kho Anh Gia Dinh (BAN GOC / TEMPLATE)
+#  QUAN TRONG: Sua MAT KHAU va cac tuy chon ben duoi TRONG FILE NAY
+#  (config.template.yaml) - KHONG sua truc tiep file config.yaml,
+#  vi file config.yaml se duoc TU DONG TAO LAI moi lan chay
+#  Bat_Dau.bat (de tu nhan dien dung o dia). Neu sua config.yaml,
+#  moi thay doi se bi ghi de mat sau lan chay ke tiep.
+# ============================================================
+
+server:
+  port: 8080
+  listen: "0.0.0.0"        # cho phep may khac trong nha truy cap
+
+  sources:
+    - path: "__DRIVE_PATH__"       # KHONG sua dong nay bang tay - Bat_Dau.bat
+                                    # tu dien gia tri dung moi lan chay
+      name: "Kho anh gia dinh"
+      config:
+        defaultEnabled: true
+        rules:
+          - folderName: "_App"     # AN thu muc chua phan mem nay
+
+auth:
+  methods:
+    password:
+      minLength: 4          # doi so nay neu muon mat khau dai hon
+  adminUsername: admin
+  adminPassword: "CHANGE_ME"    # <-- DOI MAT KHAU RIENG CUA NHA BAN O DAY

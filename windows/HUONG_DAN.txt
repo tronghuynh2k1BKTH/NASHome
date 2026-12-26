@@ -1,0 +1,179 @@
+KHO ANH GIA DINH — HUONG DAN SU DUNG (ban co tu nhan dien o dia)
+====================================================================
+
+Phan mem dung: FileBrowser Quantum (mien phi, ma nguon mo).
+
+
+DIEM MOI SO VOI BAN TRUOC
+----------------------------
+- KHONG can sua duong dan o dia trong config.yaml nua. Ung dung tu
+  nhan dien no dang duoc dat o dia/thu muc nao va tu chia se dung
+  cho do. Cam HDD vao may Windows nao, dat thu muc "_App" o dau,
+  no se hoat dong dung tai do (vi du D:\_App, E:\_App, hay ca
+  D:\AnhGiaDinh\_App deu duoc — se chia se dung thu muc cha cua
+  "_App", khong quan trong ten hay thu tu o dia).
+- Server tu dong KHOI DONG LAI neu bi dung bat thuong (vi du mat
+  ket noi HDD tam thoi do long day) — khong can tu bam lai file
+  .bat nua. Xem muc "AN TOAN KHI MAT KET NOI HDD" o duoi de biet
+  chi tiet va luu y quan trong.
+
+
+QUAN TRONG — DOI MAT KHAU: SUA FILE "config.template.yaml"
+----------------------------------------------------------------
+File "config.yaml" gio la file TU DONG TAO LAI moi lan chay
+Bat_Dau.bat (de dien dung duong dan o dia). Vi vay:
+
+  => Muon doi MAT KHAU, DOI CONG, hay bat ky cai dat nao khac:
+     mo file "config.template.yaml" bang Notepad ma sua — KHONG
+     sua "config.yaml" (sua se bi mat sau lan chay ke tiep).
+
+Trong "config.template.yaml", tim dong:
+   adminPassword: "CHANGE_ME"
+Doi "CHANGE_ME" thanh mat khau rieng cua nha ban (it nhat 4 ky tu,
+sua so nay o dong "minLength" ben tren neu muon dai hon). Luu lai
+truoc khi chay Bat_Dau.bat lan dau.
+
+
+QUAN TRONG — VE VIEC DE THU MUC "_App" LAN VOI ANH THAT
+----------------------------------------------------------
+File config.template.yaml da cai san 1 quy tac AN thu muc "_App"
+khoi danh sach anh hien thi trong giao dien web. Nghia la ca nha
+mo web se KHONG thay thu muc "_App" — chi thay cac thu muc anh
+that.
+
+=> Vi vay TUYET DOI KHONG DOI TEN thu muc "_App" nay. Neu doi ten,
+   quy tac an se khong con dung nua, config se bi lo ra trong danh
+   sach anh.
+
+=> Tat ca thu muc anh gia dinh (album) nen tao ngang hang voi thu
+   muc "_App" (trong cung 1 thu muc cha).
+
+
+BUOC 1 — Dat vao o dia
+-------------------------
+1. Cam HDD vao may Windows.
+2. Copy nguyen thu muc "_App" (chua filebrowser.exe,
+   config.template.yaml, Bat_Dau.bat, file huong dan nay) vao goc
+   o dia chua anh (vi du D:\_App) — hoac vao 1 thu muc con neu
+   muon chi chia se thu muc con do (vi du D:\AnhGiaDinh\_App se
+   chi chia se D:\AnhGiaDinh, khong chia se ca o D:).
+3. Mo "config.template.yaml", doi mat khau nhu huong dan o tren.
+
+
+BUOC 2 — Dat IP tinh cho may Windows (khuyen nghi)
+-------------------------------------------------------
+Ban muon IP tinh de dia chi truy cap khong doi moi lan khoi dong
+lai. Co 2 cach — chon 1 trong 2 (Cach A de hon, khuyen nghi):
+
+CACH A — Dat qua Router (DHCP reservation) — KHUYEN NGHI
+............................................................
+1. Command Prompt, go: ipconfig /all — ghi lai "Physical Address"
+   (MAC, dang XX-XX-XX-XX-XX-XX) va "Default Gateway" (vi du
+   192.168.1.1).
+2. Vao trinh duyet, mo dia chi Default Gateway (vi du
+   http://192.168.1.1), dang nhap trang quan tri router.
+3. Tim muc "DHCP Reservation" / "Address Reservation" / "Static
+   Lease" (tuy hang router). Them: MAC vua ghi + 1 IP muon co dinh
+   (vi du 192.168.1.50).
+4. Luu lai, khoi dong lai router hoac may Windows.
+
+CACH B — Dat IP tinh truc tiep tren Windows
+..............................................
+Chi dung neu Cach A khong lam duoc. Can biet Default Gateway,
+Subnet Mask, DNS (tu lenh ipconfig /all).
+1. Control Panel > Network and Sharing Center > Change adapter
+   settings.
+2. Chuot phai card mang dang dung > Properties > "Internet
+   Protocol Version 4 (TCP/IPv4)" > Properties.
+3. "Use the following IP address": IP address (vi du 192.168.1.50,
+   khong trung thiet bi khac), Subnet mask (thuong 255.255.255.0),
+   Default gateway (dung dia chi da ghi), Preferred DNS (co the
+   dien giong Default gateway, hoac 8.8.8.8).
+4. OK de luu.
+Luu y: chon sai IP trung thiet bi khac co the gay mat mang tam
+thoi — neu gap loi, doi sang so IP khac roi thu lai.
+
+
+BUOC 3 — Mo Windows Firewall cho dung mang
+-----------------------------------------------
+Windows can nhan dien mang Wi-Fi nha ban la "Private" (khong phai
+"Public") thi cac thiet bi khac moi truy cap duoc. Kiem tra: Settings
+> Network & Internet > Wi-Fi > (ten mang dang ket noi) > dam bao
+dang chon "Private network". Neu doi tu Public sang Private ma
+truoc do da tung bi chan, co the can khoi dong lai Bat_Dau.bat.
+
+
+BUOC 4 — Chay app
+--------------------
+Double-click Bat_Dau.bat. Lan dau chay, Windows co the hoi cho
+phep qua Firewall — chon "Allow" (mang Private). Neu SmartScreen
+canh bao "unknown publisher", chon "More info" > "Run anyway".
+
+Khi thay dong chu "Running at" la da chay thanh cong.
+
+
+BUOC 5 — Truy cap
+--------------------
+- Tren chinh may Windows: http://localhost:8080
+- Tren dien thoai / iPad / may khac CUNG WIFI: http://IP-tinh:8080
+  (vi du http://192.168.1.50:8080)
+- Dang nhap: admin / (mat khau da dat trong config.template.yaml)
+
+
+BUOC 6 — Dung han server
+----------------------------
+Dong cua so den lai (hoac Ctrl+C) la tat han. Luu y: tu Buoc 4,
+server se TU KHOI DONG LAI neu bi dung bat thuong — muon tat han
+phai dong cua so nay chu dong.
+
+
+CHINH GIAO DIEN XEM ANH/VIDEO CHO DEP HON (LAM 1 LAN)
+-----------------------------------------------------------
+Vi ca nha dung chung 1 tai khoan "admin", chi can chinh 1 lan la
+moi nguoi dang nhap deu thay giong nhau:
+
+1. Dang nhap web, bam bieu tuong o goc tren ben phai danh sach anh
+   de chuyen sang "xem dang luoi anh" (grid) — giong Google Photos.
+2. Bam vao tieu de cot "Last modified" (Sua doi lan cuoi) trong
+   danh sach de sap xep anh moi nhat len dau.
+3. Keo thanh truot "Size" (o goc duoi ben phai danh sach) de chinh
+   cỡ hinh thu nho to/nho theo y thich.
+4. (Tuy chon) Vao Settings (bieu tuong banh rang) > "File Viewer
+   Options" neu muon bat "Autoplay" (tu dong phat video khi mo).
+
+Xem anh: bam vao anh/video se mo toan man hinh, dung phim mui ten
+trai/phai (hoac nut mui ten tren man hinh) de chuyen anh ke tiep.
+Video phat truc tiep trong do voi day du nut play/tam dung/tua.
+
+
+AN TOAN KHI MAT KET NOI HDD (LONG DAY, RUT DOT NGOT)
+----------------------------------------------------------
+Da kiem tra ky truoc khi giao ban, co 2 diem can biet:
+
+1. Neu server dang chay ma HDD bi mat ket noi tam thoi: server
+   KHONG bi treo — no van chay, chi bao loi cho thao tac dang lam,
+   va TU PHUC HOI binh thuong ngay khi cam lai (khong can khoi
+   dong lai). Neu ban thay server dung han (thoat hoan toan), no
+   se TU KHOI DONG LAI sau vai giay nhu da noi o Buoc 6.
+
+2. LUU Y QUAN TRONG: neu co ai do TAI ANH LEN dung luc HDD dang bi
+   mat ket noi, he thong co the bao "thanh cong" nhung anh co the
+   bi luu nham cho khac (khong nam tren HDD that) — day la gioi
+   han cua chinh phan mem goc, khong the sua trong pham vi file
+   .bat nay. De giam rui ro:
+   - Han che tai anh len dung luc nghi ngo day dang long / rung
+     lac.
+   - Dung day cap chac chan, tranh dung qua hub USB neu co the.
+   - Sau khi nghi ngo vua mat ket noi, nen vao kiem tra lai thu
+     muc vua tai anh gan day de chac chan anh nam dung cho.
+
+
+CAC THAO TAC TRONG GIAO DIEN WEB
+-----------------------------------
+- Tao thu muc / album moi: bam "+ File actions" > "New folder"
+- Tai anh len: bam "+ File actions" > "Upload", chon anh/video tu
+  may/dien thoai.
+- Xem anh/video lon: bam vao anh (xem chi tiet o muc "CHINH GIAO
+  DIEN..." o tren).
+- Xoa / doi ten: chon anh (bam 1 lan), cac tuy chon se hien o duoi
+  man hinh hoac bam chuot phai vao anh.
